@@ -177,3 +177,18 @@ article img[src*='mobile'] {
 article img[src*='architecture'] {
   border: 0;
 }
+
+.contact {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.5rem;
+}
+
+.contact dt {
+  color: var(--muted);
+}
+
+.contact dd {
+  margin: 0;
+  min-width: 0;
+}

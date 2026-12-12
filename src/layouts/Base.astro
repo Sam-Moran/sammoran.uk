@@ -45,7 +45,7 @@ const hasPosts = (await getPosts()).length > 0;
             </li>
           )}
           <li>
-            <a href="#contact">Contact</a>
+            <a href="/contact/">Contact</a>
           </li>
         </ul>
       </nav>
@@ -53,7 +53,7 @@ const hasPosts = (await getPosts()).length > 0;
     <main>
       <slot />
     </main>
-    <footer class="site-footer" id="contact">
+    <footer class="site-footer">
       <ul class="links">
         <li>
           <a href={`mailto:${site.email}`}>{site.email}</a>
