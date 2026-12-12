@@ -9,11 +9,23 @@ const posts = await getPosts();
 
 <Base>
   <h1>{site.name}</h1>
-  <p class="lede">{site.description}</p>
+  <p class="lede">
+    Hi, I'm Sam. I'm a senior software engineer at Kraken, where I build the backend
+    systems that talk to people's EV chargers, heat pumps and home batteries.
+  </p>
   <p>
-    I came to software engineering by way of Royal Mail and then the police. I favour
-    ports and adapters, immutable data and a functional style, because they keep code
-    readable as a system grows.
+    I mostly work in TypeScript and AWS. I like code that's easy to read and easy to
+    change, which for me means ports and adapters, immutable data and a functional style.
+    I'm happy to let AI help me move quicker, but the judgement calls stay with me.
+  </p>
+  <p>
+    I didn't start out in software. I spent over ten years at Royal Mail and as a Special
+    Constable, where I learned to coach people and keep a cool head when things go wrong.
+    Both still come in handy.
+  </p>
+  <p>
+    When I'm not at a desk I'm usually running. I've done a baker's dozen of marathons and
+    a couple of ultras, and I help out at parkrun so other people can hit their own goals.
   </p>
   {posts.length > 0 && (
     <section>

@@ -1,7 +1,7 @@
 export const site = {
   name: 'Sam Moran',
   description:
-    'Senior software engineer. I build event-driven systems and internal tooling.',
+    'Senior software engineer at Kraken, building backend systems for EV chargers, heat pumps and home batteries.',
   email: 'hello@sammoran.uk',
   github: 'https://github.com/Sam-Moran',
   linkedin: 'https://www.linkedin.com/in/samamoran/',
