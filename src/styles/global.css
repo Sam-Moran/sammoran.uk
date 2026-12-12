@@ -116,13 +116,23 @@ pre {
   background: var(--accent);
 }
 
+/*
+ * Every link has a divider on its left. The list is pulled out by the width of
+ * one, then clipped, so no line starts with a divider when the links wrap.
+ */
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.25rem;
-  margin: 0;
+  row-gap: 0.5rem;
+  margin: 0 -0.8rem 0 calc(-0.8rem - 1px);
   padding: 0;
   list-style: none;
+  clip-path: inset(-0.5rem -0.5rem -0.5rem 1px);
+}
+
+.links li {
+  padding: 0 0.8rem;
+  border-left: 1px solid var(--muted);
 }
 
 main {
