@@ -4,6 +4,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 export default defineConfig({
   site: 'https://sammoran.uk',
   integrations: [sitemap()],
+  redirects: { '/writing/wedding-websites': '/writing/wedding-website/' },
   fonts: [
     {
       provider: fontProviders.local(),
@@ -45,6 +46,9 @@ export default defineConfig({
     },
   ],
   markdown: {
-    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } },
+    shikiConfig: {
+      themes: { light: 'github-light', dark: 'github-dark' },
+      defaultColor: 'light-dark()',
+    },
   },
 });

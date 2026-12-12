@@ -1,20 +1,18 @@
 :root {
   color-scheme: light dark;
-  --background: #f3f5f7;
-  --text: #1d2733;
-  --muted: #556170;
-  --rule: #d5dbe2;
-  --accent: #9c5520;
+  --background: light-dark(#f3f5f7, #1b232d);
+  --text: light-dark(#1d2733, #e3e8ee);
+  --muted: light-dark(#556170, #9aa6b4);
+  --rule: light-dark(#d5dbe2, #313c4a);
+  --accent: light-dark(#9c5520, #e9a86e);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #1b232d;
-    --text: #e3e8ee;
-    --muted: #9aa6b4;
-    --rule: #313c4a;
-    --accent: #e9a86e;
-  }
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 *,
@@ -140,6 +138,41 @@ main {
   padding: 3rem 0;
 }
 
+.links .theme {
+  display: flex;
+  align-items: center;
+}
+
+.theme-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.theme-toggle[hidden] {
+  display: none;
+}
+
+.theme-toggle svg {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:root:not([data-theme]) .theme-light,
+:root:not([data-theme]) .theme-dark,
+:root[data-theme='light'] .theme-toggle svg:not(.theme-light),
+:root[data-theme='dark'] .theme-toggle svg:not(.theme-dark) {
+  display: none;
+}
+
 .lede {
   font-size: 1.35rem;
   line-height: 1.45;
@@ -163,14 +196,6 @@ main {
 
 .post-list p {
   margin: 0.25rem 0 0;
-}
-
-@media (prefers-color-scheme: dark) {
-  .astro-code,
-  .astro-code span {
-    background-color: var(--shiki-dark-bg) !important;
-    color: var(--shiki-dark) !important;
-  }
 }
 
 article img {
