@@ -2,6 +2,7 @@
   "name": "sammoran.uk",
   "type": "module",
   "private": true,
+  "packageManager": "bun@1.4.2",
   "engines": {
     "node": ">=24"
   },
