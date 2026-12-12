@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from 'bun:test';
-import { battery, charger, flat, type Frame } from './greeting';
+import { battery, charger, flat, htmlComment, type Frame } from './greeting';
 
 const cells = (art: string): number => art.split('\n')[1]?.match(/\|/g)?.length ?? 0;
 
@@ -26,6 +26,8 @@ describe('charger', () => {
 
 describe('greeting', () => {
   test('cannot close the HTML comment it is written into', () => {
-    expect(`${flat.art}${flat.message}`).not.toContain('--');
+    const body = htmlComment(flat).slice('<!--'.length, -'-->'.length);
+
+    expect(body).not.toContain('--');
   });
 });

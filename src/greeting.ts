@@ -2,7 +2,7 @@ import { site } from './site';
 
 const CELLS = 20;
 const STEPS = [25, 40, 55, 70, 85, 100];
-const STEP_MS = 500;
+const FIVE_HUNDRED_MS = 500;
 
 export interface Frame {
   art: string;
@@ -42,6 +42,9 @@ export const flat = frame(
   'Having a nosey? Type charge() in the console to plug me in.',
 );
 
+export const htmlComment = ({ art, message }: Frame): string =>
+  `<!--\n${art}\n\n${message}\n-->`;
+
 export const charger = (screen: Screen, schedule: Schedule) => (): string => {
   STEPS.forEach((percent, step) => {
     const headline =
@@ -51,7 +54,7 @@ export const charger = (screen: Screen, schedule: Schedule) => (): string => {
         screen.clear();
         screen.show(frame(percent, headline));
       },
-      (step + 1) * STEP_MS,
+      (step + 1) * FIVE_HUNDRED_MS,
     );
   });
   return 'Plugging in';
