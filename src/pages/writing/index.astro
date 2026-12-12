@@ -6,7 +6,10 @@ import Base from '../../layouts/Base.astro';
 const posts = await getPosts();
 ---
 
-<Base title="Writing">
+<Base
+  title="Writing"
+  description="Sam Moran writes up things he has built, what went wrong and what he would change."
+>
   <h1>Writing</h1>
   {posts.length > 0 ? <PostList posts={posts} /> : <p>Nothing published yet.</p>}
 </Base>

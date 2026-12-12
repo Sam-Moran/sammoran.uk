@@ -3,11 +3,13 @@ import PostList from '../components/PostList.astro';
 import { getPosts } from '../content';
 import Base from '../layouts/Base.astro';
 import { site } from '../site';
+import { person } from '../structured-data';
 
 const posts = await getPosts();
 ---
 
 <Base>
+  <script type="application/ld+json" set:html={JSON.stringify(person)} />
   <h1>{site.name}</h1>
   <p class="lede">
     Hi, I'm Sam. I'm a senior software engineer at{' '}
