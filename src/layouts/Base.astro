@@ -1,7 +1,7 @@
 ---
 import { Font } from 'astro:assets';
 import { getPosts } from '../content';
-import { greeting } from '../greeting';
+import { flat, htmlComment } from '../greeting';
 import { site } from '../site';
 import '../styles/global.css';
 
@@ -34,7 +34,7 @@ const hasPosts = (await getPosts()).length > 0;
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   </head>
   <body>
-    <Fragment set:html={`<!--${greeting}-->`} />
+    <Fragment set:html={htmlComment(flat)} />
     <header class="site-header">
       <a class="site-name" href="/">
         {site.name}
@@ -69,8 +69,6 @@ const hasPosts = (await getPosts()).length > 0;
       </ul>
       <span>© {year}</span>
     </footer>
-    <script is:inline define:vars={{ greeting }}>
-      console.log(greeting);
-    </script>
+    <script src="../console-greeting.ts"></script>
   </body>
 </html>
