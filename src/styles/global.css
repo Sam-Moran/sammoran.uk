@@ -126,3 +126,25 @@ main {
   color: var(--muted);
   font-size: 0.95rem;
 }
+
+.post-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-list li + li {
+  margin-top: 1.75rem;
+}
+
+.post-list p {
+  margin: 0.25rem 0 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .astro-code,
+  .astro-code span {
+    background-color: var(--shiki-dark-bg) !important;
+    color: var(--shiki-dark) !important;
+  }
+}

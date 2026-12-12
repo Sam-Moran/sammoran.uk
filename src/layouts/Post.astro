@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, readingMinutes } from '../lib/posts';
+import Base from './Base.astro';
+
+interface Props {
+  post: CollectionEntry<'writing'>;
+}
+
+const { title, summary, date, draft } = Astro.props.post.data;
+const minutes = readingMinutes(Astro.props.post.body ?? '');
+---
+
+<Base title={title} description={summary}>
+  <article>
+    <h1>{title}</h1>
+    <p class="meta">
+      <time datetime={date.toISOString()}>{formatDate(date)}</time>· {minutes} min read
+      {draft && ' · Draft'}
+    </p>
+    <p class="lede">{summary}</p>
+    <slot />
+  </article>
+  <p>
+    <a href="/writing/">← Back to Writing</a>
+  </p>
+</Base>
