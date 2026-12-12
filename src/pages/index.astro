@@ -1,9 +1,28 @@
 ---
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../content';
 import Base from '../layouts/Base.astro';
 import { site } from '../site';
+
+const posts = await getPosts();
 ---
 
 <Base>
   <h1>{site.name}</h1>
   <p class="lede">{site.description}</p>
+  <p>
+    I came to software engineering by way of Royal Mail and then the police. I favour
+    ports and adapters, immutable data and a functional style, because they keep code
+    readable as a system grows.
+  </p>
+  {posts.length > 0 && (
+    <section>
+      <h2>Selected work</h2>
+      <PostList posts={posts} />
+    </section>
+  )}
+  <h2>Get in touch</h2>
+  <p>
+    Email <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
 </Base>
