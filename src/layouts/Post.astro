@@ -11,7 +11,11 @@ const { title, summary, date, draft } = Astro.props.post.data;
 const minutes = readingMinutes(Astro.props.post.body ?? '');
 ---
 
-<Base title={title} description={summary}>
+<Base
+  title={title}
+  description={summary}
+  preview={{ path: `/og/${Astro.props.post.id}.png`, alt: title }}
+>
   <article>
     <h1>{title}</h1>
     <p class="meta">
