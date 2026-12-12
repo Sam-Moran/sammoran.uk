@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+
+<Base title="Contact">
+  <h1>Contact</h1>
+  <dl class="contact">
+    <dt>Email</dt>
+    <dd>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </dd>
+    <dt>LinkedIn</dt>
+    <dd>
+      <a href={site.linkedin}>samamoran</a>
+    </dd>
+    <dt>GitHub</dt>
+    <dd>
+      <a href={site.github}>Sam-Moran</a>
+    </dd>
+  </dl>
+</Base>
