@@ -162,3 +162,18 @@ main {
     color: var(--shiki-dark) !important;
   }
 }
+
+article img {
+  display: block;
+  margin: 1.5rem auto;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
+article img[src*='mobile'] {
+  max-width: min(100%, 320px);
+}
+
+article img[src*='architecture'] {
+  border: 0;
+}
