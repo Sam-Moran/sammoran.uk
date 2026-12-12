@@ -1,6 +1,6 @@
 ---
 title: Building our wedding website
-summary: Invitations, RSVPs and an admin dashboard for our own wedding, built and self-hosted, then used as the starting point for a product.
+summary: Invitations, RSVPs and an admin dashboard for our own wedding, built and self-hosted.
 date: 2026-12-12
 draft: false
 ---
