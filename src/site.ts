@@ -1,5 +1,6 @@
 export const site = {
   name: 'Sam Moran',
+  role: 'Senior Software Engineer',
   description:
     'Senior software engineer at Kraken, building backend systems for EV chargers, heat pumps and home batteries.',
   email: 'hello@sammoran.uk',
