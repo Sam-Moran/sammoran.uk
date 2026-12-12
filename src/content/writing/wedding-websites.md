@@ -91,5 +91,3 @@ I built it between March and September 2026.
   there.
 - **The admin was built for a laptop.** On a phone, parts of the dashboard and
   invitation list are cut off.
-
-I'm currently productionising it as a side hustle SaaS. Watch this space.
