@@ -15,7 +15,8 @@ const minutes = readingMinutes(Astro.props.post.body ?? '');
   <article>
     <h1>{title}</h1>
     <p class="meta">
-      <time datetime={date.toISOString()}>{formatDate(date)}</time>· {minutes} min read
+      <time datetime={date.toISOString()}>{formatDate(date)}</time>
+      {` · ${minutes} min read`}
       {draft && ' · Draft'}
     </p>
     <p class="lede">{summary}</p>
