@@ -1,17 +1,9 @@
 ---
-const title = 'Sam Moran';
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
 ---
 
-<!doctype html>
-<html lang="en-GB">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-  </head>
-  <body>
-    <main>
-      <h1>{title}</h1>
-    </main>
-  </body>
-</html>
+<Base>
+  <h1>{site.name}</h1>
+  <p class="lede">{site.description}</p>
+</Base>
