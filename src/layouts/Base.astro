@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import { getPosts } from '../content';
 import { flat, htmlComment } from '../greeting';
 import { site } from '../site';
@@ -24,6 +25,13 @@ const hasPosts = (await getPosts()).length > 0;
 <html lang="en-GB">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark')
+          document.documentElement.setAttribute('data-theme', theme);
+      } catch {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <Font
       cssVariable="--font-plex"
@@ -65,6 +73,9 @@ const hasPosts = (await getPosts()).length > 0;
           )}
           <li>
             <a href="/contact/">Contact</a>
+          </li>
+          <li class="theme">
+            <ThemeToggle />
           </li>
         </ul>
       </nav>
