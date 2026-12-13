@@ -1,0 +1,51 @@
+---
+import { career } from '../career';
+import Base from '../layouts/Base.astro';
+import { period } from '../period';
+import { site } from '../site';
+---
+
+<Base title="Career" description={`Where ${site.name} has worked and what he did there.`}>
+  <h1>Career</h1>
+  <ol class="companies">
+    {career.map((company, companyIndex) => (
+      <li>
+        <h2>{company.name}</h2>
+        <p class="meta">{company.note}</p>
+        <ul class:list={['roles', { joined: company.roles.length > 1 }]}>
+          {company.roles.map((role, roleIndex) => (
+            <li>
+              <h3>{role.title}</h3>
+              <p class="meta" data-since={role.to ? undefined : role.from}>
+                {period(role.from, role.to)}
+              </p>
+              {role.summary && <p>{role.summary}</p>}
+              {role.details && (
+                <details open={companyIndex === 0 && roleIndex === 0}>
+                  <summary>
+                    <span class="more">More</span>
+                    <span class="less">Less</span>
+                  </summary>
+                  <ul>
+                    {role.details.map((detail) => (
+                      <li>{detail}</li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+              {role.skills && (
+                <ul class="skills" aria-label="Skills">
+                  {role.skills.map((skill) => (
+                    <li>{skill}</li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ol>
+</Base>
+
+<script src="../current-role.ts"></script>
