@@ -22,7 +22,7 @@ export const career: readonly Company[] = [
         title: 'Senior Software Engineer',
         from: '2024-08',
         summary:
-          'I build backend systems that process billions of telemetry events a day and control close to 750,000 smart energy devices such as electric cars, EV chargers, heat pumps and home batteries, from manufacturers including Tesla, Ford, VW and Hypervolt.',
+          'I build backend systems that process billions of telemetry events a day and control close to 750,000 smart energy devices such as electric and hybrid cars, EV chargers, heat pumps and home batteries, from manufacturers including Tesla, Ford, VW and Hypervolt.',
         details: [
           'Built the abstractions that let more than 40 further integrations plug into our framework, and built over half a dozen myself.',
           'Made our pipelines much quicker, both to build and to get a merged change into production.',
