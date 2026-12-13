@@ -26,7 +26,10 @@ did the same.
 ![The RSVP form on a phone](../../assets/writing/wedding/rsvp-mobile.png)
 
 Behind it were two Astro apps, an API, a database and a queue, all running in Docker on
-a single server.
+a single server. Professionally I have used AWS CloudFormation and CDK, but for the
+wedding I used a VPS and hosted as many of the services myself as I could.
+Weddings are expensive enough, so it kept the cost down, and it kept as much of our
+guests' data under our control as possible.
 
 ![Diagram showing how guests and the couple connect through Caddy to the guest site, admin and API, which stores data in MongoDB and queues email through RabbitMQ](../../assets/writing/wedding/architecture.svg)
 
@@ -50,8 +53,8 @@ readers, and the focused field is clearly outlined.
 ## How it shipped
 
 It was only our wedding, but I treated it as I would any piece of work, to keep good habits
-sharp. Professionally I had used other CI/CD tools, so it was also a chance to go further with
-GitHub Actions.
+sharp. It was also a chance to go further with GitHub Actions, having used other CI/CD tools at
+work.
 
 - **Checks first.** Linting and tests had to pass before anything was deployed.
 - **A preview for each pull request.** The changed apps were deployed to their own
@@ -84,7 +87,17 @@ it is.
 
 ## Result, and what I would change
 
-I built it between March and September 2026.
+I built it between March and September 2026. All but three of our guests replied through
+the site, and it had no downtime. Having the song requests as a CSV was handy, as our DJ
+used it to curate a banging playlist.
+
+Everyone loved it. On the day, lots of people told us they had gone back to it to check
+the ceremony timings, and that they loved the confetti it set off.
+
+It was also my first real test of agentic development outside of work. I would ask Claude
+to explain things as if I were doing them in AWS, which helped me understand how OpenTofu
+worked, or RabbitMQ when I am used to SQS. It showed me what can be self-hosted, though
+there are still things I would change.
 
 - **Events could be lost.** If the queue was unavailable, the reply was saved but its
   email was dropped. I would write the event to the database first and publish from
