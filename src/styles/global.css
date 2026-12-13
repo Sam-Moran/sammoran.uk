@@ -179,6 +179,113 @@ main {
   margin: 0 0 1.5rem;
 }
 
+.companies,
+.roles,
+.skills {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.companies {
+  margin-top: 2rem;
+}
+
+.companies > li {
+  position: relative;
+  padding: 1.25rem 0 1.25rem 1.7rem;
+  border-top: 1px solid var(--rule);
+}
+
+.companies > li::before {
+  content: '';
+  position: absolute;
+  top: 1.75rem;
+  left: 0;
+  width: 0.65rem;
+  height: 0.65rem;
+  background: var(--accent);
+}
+
+.companies h2,
+.companies h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.companies h3 {
+  font-size: 1rem;
+}
+
+.companies p {
+  margin: 0.3rem 0 0;
+}
+
+.roles {
+  margin-top: 0.75rem;
+}
+
+.roles > li + li {
+  margin-top: 1rem;
+}
+
+.joined > li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.joined > li::before {
+  content: '';
+  position: absolute;
+  top: 0.55rem;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.joined > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 1.2rem;
+  bottom: -1.3rem;
+  left: 4px;
+  width: 2px;
+  background: var(--rule);
+}
+
+.companies summary {
+  margin-top: 0.4rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+details[open] .more,
+details:not([open]) .less {
+  display: none;
+}
+
+.companies details ul {
+  margin: 0.5rem 0;
+  padding-left: 1.1rem;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.skills li {
+  padding: 0 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 .meta {
   color: var(--muted);
   font-size: 0.95rem;
