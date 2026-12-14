@@ -2,7 +2,6 @@
 import PostList from '../components/PostList.astro';
 import { getPosts } from '../content';
 import Base from '../layouts/Base.astro';
-import { site } from '../site';
 import { person } from '../structured-data';
 
 const posts = await getPosts();
@@ -10,11 +9,11 @@ const posts = await getPosts();
 
 <Base>
   <script type="application/ld+json" set:html={JSON.stringify(person)} />
-  <h1>{site.name}</h1>
+  <h1>Hey</h1>
   <p class="lede">
-    Hi, I'm Sam. I'm a senior software engineer at{' '}
-    <a href="https://www.kraken.tech/">Kraken</a>, where I build the backend systems that
-    talk to people's electric and hybrid cars, EV chargers, heat pumps and home batteries.
+    I'm Sam, a senior software engineer at <a href="https://www.kraken.tech/">Kraken</a>,
+    where I build the backend systems that talk to people's electric and hybrid cars, EV
+    chargers, heat pumps and home batteries.
   </p>
   <p>
     I mostly work in TypeScript and AWS, but at work I occasionally do some Python, and
