@@ -1,10 +1,7 @@
 ---
-import { career } from '../../career';
+import { krakenHighlights } from '../../career';
 import Base from '../../layouts/Base.astro';
 
-const kraken = career.find((company) => company.name === 'Kraken');
-const roles = kraken?.roles ?? [];
-const current = roles[0];
 const stack = [
   { label: 'Languages', items: ['TypeScript', 'Python'] },
   { label: 'Front end', items: ['Astro'] },
@@ -13,7 +10,6 @@ const stack = [
   { label: 'Data and messaging', items: ['Redis', 'Kafka'] },
   { label: 'Observability', items: ['Grafana'] },
 ] as const;
-const highlights = current?.details ?? [];
 ---
 
 <Base
@@ -77,7 +73,7 @@ const highlights = current?.details ?? [];
 
     <h2>Things I am proud of</h2>
     <ul>
-      {highlights.map((highlight) => (
+      {krakenHighlights.map((highlight) => (
         <li>{highlight}</li>
       ))}
     </ul>
