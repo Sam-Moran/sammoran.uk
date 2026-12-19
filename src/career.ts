@@ -1,3 +1,5 @@
+import { krakenPage, pagePath } from './company-pages';
+
 export interface Role {
   readonly title: string;
   readonly from: string;
@@ -9,6 +11,7 @@ export interface Role {
 
 export interface Company {
   readonly name: string;
+  readonly page?: string;
   readonly note: string;
   readonly roles: readonly Role[];
 }
@@ -16,6 +19,7 @@ export interface Company {
 export const career: readonly Company[] = [
   {
     name: 'Kraken',
+    page: pagePath(krakenPage.name),
     note: 'Remote',
     roles: [
       {
@@ -23,12 +27,7 @@ export const career: readonly Company[] = [
         from: '2024-08',
         summary:
           'I build backend systems that process billions of telemetry events a day and control close to 750,000 smart energy devices such as electric and hybrid cars, EV chargers, heat pumps and home batteries, from manufacturers including Tesla, Ford, VW and Hypervolt.',
-        details: [
-          'Built the abstractions that let more than 40 further integrations plug into our framework, and built over half a dozen myself.',
-          'Made our pipelines much quicker, both to build and to get a merged change into production.',
-          'Built tooling that tests the whole life of a device, so a new team could take on manual testing.',
-          'Mentored engineers from Jedlix, who went on to migrate about 50,000 customers with no downtime.',
-        ],
+        details: krakenPage.highlights,
         skills: ['TypeScript', 'AWS', 'Serverless', 'Grafana'],
       },
       { title: 'Software Engineer', from: '2023-01', to: '2024-08' },

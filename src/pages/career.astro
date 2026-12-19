@@ -12,6 +12,11 @@ import { site } from '../site';
       <li>
         <h2>{company.name}</h2>
         <p class="meta">{company.note}</p>
+        {company.page && (
+          <p>
+            <a href={company.page}>What I do at {company.name} →</a>
+          </p>
+        )}
         <ul class:list={['roles', { joined: company.roles.length > 1 }]}>
           {company.roles.map((role, roleIndex) => (
             <li>

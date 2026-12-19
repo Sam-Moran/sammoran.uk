@@ -286,6 +286,47 @@ details:not([open]) .less {
   font-size: 0.85rem;
 }
 
+.eyebrow {
+  margin: 0 0 0.4rem;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: 11.5rem 1fr;
+  gap: 0.6rem 1rem;
+  align-items: center;
+  margin: 0;
+}
+
+.stack dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.stack dd {
+  margin: 0;
+}
+
+.stack .skills {
+  margin: 0;
+}
+
+@media (max-width: 40rem) {
+  .stack {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .stack dd {
+    margin-bottom: 0.75rem;
+  }
+}
+
 .meta {
   color: var(--muted);
   font-size: 0.95rem;
