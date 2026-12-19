@@ -19,7 +19,7 @@ export interface Company {
 export const career: readonly Company[] = [
   {
     name: 'Kraken',
-    page: pagePath(krakenPage.slug),
+    page: pagePath(krakenPage.name),
     note: 'Remote',
     roles: [
       {

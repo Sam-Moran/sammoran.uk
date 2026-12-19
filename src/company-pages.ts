@@ -9,7 +9,6 @@ export interface StackGroup {
 }
 
 export interface CompanyPage {
-  readonly slug: string;
   readonly name: string;
   readonly website: string;
   readonly description: string;
@@ -21,10 +20,11 @@ export interface CompanyPage {
   readonly stack: readonly StackGroup[];
 }
 
-export const pagePath = (slug: string): string => `/career/${slug}/`;
+export const slugOf = (name: string): string => name.toLowerCase().replaceAll(' ', '-');
+
+export const pagePath = (name: string): string => `/career/${slugOf(name)}/`;
 
 export const krakenPage: CompanyPage = {
-  slug: 'kraken',
   name: 'Kraken',
   website: 'https://www.kraken.tech/',
   description:
