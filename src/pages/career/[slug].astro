@@ -1,0 +1,17 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import CompanyPage from '../../components/CompanyPage.astro';
+import { companyPages } from '../../company-pages';
+
+export const getStaticPaths = (() =>
+  companyPages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }))) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { page } = Astro.props;
+---
+
+<CompanyPage page={page} />

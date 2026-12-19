@@ -1,0 +1,57 @@
+---
+import type { CompanyPage } from '../company-pages';
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  page: CompanyPage;
+}
+
+const { page } = Astro.props;
+---
+
+<Base title={page.name} description={page.description}>
+  <article>
+    {page.current && <p class="eyebrow">Current role</p>}
+    <h1>{page.name}</h1>
+    <p class="meta">{page.tenure}</p>
+    <p class="lede">{page.lede}</p>
+
+    {page.sections.map((section) => (
+      <>
+        <h2>{section.heading}</h2>
+        {section.paragraphs.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </>
+    ))}
+
+    <h2>Things I am proud of</h2>
+    <ul>
+      {page.highlights.map((highlight) => (
+        <li>{highlight}</li>
+      ))}
+    </ul>
+
+    <h2>What I use</h2>
+    <dl class="stack">
+      {page.stack.map((group) => (
+        <>
+          <dt>{group.label}</dt>
+          <dd>
+            <ul class="skills">
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </dd>
+        </>
+      ))}
+    </dl>
+  </article>
+  <p>
+    <a href={page.website}>Visit {page.name} →</a>
+  </p>
+  <p>
+    <a href="/career/">← Back to Career</a>
+  </p>
+</Base>
