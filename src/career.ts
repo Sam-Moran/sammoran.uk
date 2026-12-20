@@ -1,4 +1,4 @@
-import { krakenPage, pagePath } from './company-pages';
+import { type CompanyPage, cinchPage, krakenPage } from './company-pages';
 
 export interface Role {
   readonly title: string;
@@ -11,7 +11,7 @@ export interface Role {
 
 export interface Company {
   readonly name: string;
-  readonly page?: string;
+  readonly page?: CompanyPage;
   readonly note: string;
   readonly roles: readonly Role[];
 }
@@ -19,7 +19,7 @@ export interface Company {
 export const career: readonly Company[] = [
   {
     name: 'Kraken',
-    page: pagePath(krakenPage.name),
+    page: krakenPage,
     note: 'Remote',
     roles: [
       {
@@ -35,6 +35,7 @@ export const career: readonly Company[] = [
   },
   {
     name: 'Cinch',
+    page: cinchPage,
     note: 'Payments and financing',
     roles: [
       {
@@ -43,10 +44,7 @@ export const career: readonly Company[] = [
         to: '2022-12',
         summary:
           'I worked on the finance journey, making car buying faff free. Sadly, I did not work with Rylan.',
-        details: [
-          'Built with TypeScript, AWS CDK, React and Gatsby.',
-          'Set up our knowledge spaces from scratch, with alarm runbooks, support cookbooks and incident reviews.',
-        ],
+        details: cinchPage.highlights,
         skills: ['TypeScript', 'AWS CDK', 'React', 'Datadog'],
       },
     ],

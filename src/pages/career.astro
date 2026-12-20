@@ -1,6 +1,7 @@
 ---
 import { career } from '../career';
 import Base from '../layouts/Base.astro';
+import { pagePath } from '../company-pages';
 import { period } from '../period';
 import { site } from '../site';
 ---
@@ -14,7 +15,9 @@ import { site } from '../site';
         <p class="meta">{company.note}</p>
         {company.page && (
           <p>
-            <a href={company.page}>What I do at {company.name} →</a>
+            <a href={pagePath(company.page.name)}>
+              {company.page.current ? 'What I do at' : 'What I did at'} {company.name} →
+            </a>
           </p>
         )}
         <ul class:list={['roles', { joined: company.roles.length > 1 }]}>
