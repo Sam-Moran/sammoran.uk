@@ -1,6 +1,13 @@
+export interface Link {
+  readonly text: string;
+  readonly href: string;
+}
+
+export type Paragraph = string | readonly (string | Link)[];
+
 export interface Section {
   readonly heading: string;
-  readonly paragraphs: readonly string[];
+  readonly paragraphs: readonly Paragraph[];
 }
 
 export interface StackGroup {
@@ -112,4 +119,50 @@ export const cinchPage: CompanyPage = {
   ],
 };
 
-export const companyPages: readonly CompanyPage[] = [krakenPage, cinchPage];
+export const clickTravelPage: CompanyPage = {
+  name: 'Click Travel',
+  website: 'https://www.clicktravel.com/',
+  description:
+    'What I did at Click Travel, my first job in software, building hotel and car hire integrations for a business travel booking platform.',
+  current: false,
+  tenure: 'Software Engineer, Dec 2019 to Oct 2021, including a secondment to TravelPerk',
+  lede: 'Click Travel is a business travel booking company primarily servicing the UK market. While I was working there it was acquired by TravelPerk, now Perk. It was my first job in software.',
+  sections: [
+    {
+      heading: 'What I worked on',
+      paragraphs: [
+        'I followed test driven development in Node.js on AWS, with some Java and Angular. Initially I worked on the hotels domain, dealing with partners like Premier Inn, Booking.com and Travelodge to name three. This was front and backend in a very well defined Domain-Driven Design architecture. I feel incredibly fortunate to have started at Click Travel and learnt some great habits from some of the best engineers in the business that I still live by today.',
+        'Most of my work was in vanilla JavaScript, but I also had to do some occasional work in the legacy Java system.',
+        "During the pandemic, which affected business travel massively, there was a restructure of teams which saw us move into less domain specific work and into ones that were reacting to the continuously changing landscape. Air travel was massively down and to some extent so was train travel, so car hire companies became our focus and we integrated with one of the world's largest, Enterprise. As the lockdown restrictions eased, there was a requirement for a wider range of hotels, and with aparthotels rising in popularity we needed to integrate with new partners quickly all the time to react.",
+        [
+          'When things returned to normal, I became part of the X crew, a small ',
+          { text: 'skunkworks', href: 'https://en.wikipedia.org/wiki/Skunk_Works' },
+          ' style team that was effectively the platform team. Nothing in the platform was off limits. We could work on, fix, improve and iterate on any part of it. This exposed me to internal platform work too, building tools and features for Click Travel staff in order to deliver the best possible experience for our customers.',
+        ],
+        'After the acquisition I was one of the first to be seconded over to TravelPerk, working with a team in Barcelona on hotels, where I was also exposed for the first time to Python and Django.',
+      ],
+    },
+    {
+      heading: 'When things went wrong',
+      paragraphs: [
+        'I led incidents from the first investigation through to review, and worked directly with third party providers and customer support tickets.',
+      ],
+    },
+  ],
+  highlights: [
+    'Led incidents from the first investigation through to review.',
+    'Worked directly with third party providers and customer support tickets.',
+    'One of the first to be seconded over to TravelPerk after the acquisition.',
+  ],
+  stack: [
+    { label: 'Languages', items: ['JavaScript', 'Node.js', 'Java', 'Python'] },
+    { label: 'Frameworks', items: ['Angular', 'React', 'Django'] },
+    { label: 'Cloud', items: ['AWS'] },
+  ],
+};
+
+export const companyPages: readonly CompanyPage[] = [
+  krakenPage,
+  cinchPage,
+  clickTravelPage,
+];

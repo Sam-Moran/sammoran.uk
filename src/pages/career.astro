@@ -16,7 +16,8 @@ import { site } from '../site';
         {company.page && (
           <p>
             <a href={pagePath(company.page.name)}>
-              {company.page.current ? 'What I do at' : 'What I did at'} {company.name} →
+              {company.page.current ? 'What I do at' : 'What I did at'}{' '}
+              {company.page.name} →
             </a>
           </p>
         )}
