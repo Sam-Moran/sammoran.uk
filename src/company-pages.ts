@@ -75,4 +75,41 @@ export const krakenPage: CompanyPage = {
   ],
 };
 
-export const companyPages: readonly CompanyPage[] = [krakenPage];
+export const cinchPage: CompanyPage = {
+  name: 'Cinch',
+  website: 'https://www.cinch.co.uk/',
+  description:
+    'What I did at Cinch, working on the finance journey for an online car retailer and setting up how we run what we build.',
+  current: false,
+  tenure: 'Software Engineer, Nov 2021 to Dec 2022',
+  lede: 'Cinch is a UK online car retailer part of the Constellation Automotive Group, where you can find a car, finance and have it delivered like you would batteries from Amazon. I worked on the finance journey, making car buying faff free.',
+  sections: [
+    {
+      heading: 'What I worked on',
+      paragraphs: [
+        'The finance journey is the part of buying a car where you work out how to pay for it. It needs to be quick, clear and easy to trust, because it is where a lot of people decide whether to go ahead. We would receive applications from the Finance Application team, so we needed strict contracts for the handoffs. Equally we needed to ensure that downstream of us the checkout and orders team knew where we were in the process.',
+        'It was built with React and Gatsby on the front end, and TypeScript and AWS CDK behind it.',
+        "My part of the platform was dealing with finance offers. Customers would apply via Cinch for finance from numerous providers such as Blackhorse and Motornovo, we'd receive those offers and display them to customers in order to purchase a car from our platform.",
+      ],
+    },
+    {
+      heading: 'How we ran it',
+      paragraphs: [
+        'I also set up our knowledge spaces from scratch. Alarm runbooks for whoever was on call, support cookbooks for the questions that kept coming up, and incident reviews so we learned from what went wrong.',
+      ],
+    },
+  ],
+  highlights: [
+    'Built with TypeScript, AWS CDK, React and Gatsby.',
+    'Set up our knowledge spaces from scratch, with alarm runbooks, support cookbooks and incident reviews.',
+    'Simplified and made consistent our emails. Previously there was no component library, and every email looked completely different without consistent styling or messaging. I built reusable components that could be styled by our UI/UX designers.',
+  ],
+  stack: [
+    { label: 'Languages', items: ['TypeScript'] },
+    { label: 'Front end', items: ['React', 'Gatsby'] },
+    { label: 'Infrastructure as code', items: ['AWS CDK'] },
+    { label: 'Observability', items: ['Datadog'] },
+  ],
+};
+
+export const companyPages: readonly CompanyPage[] = [krakenPage, cinchPage];
