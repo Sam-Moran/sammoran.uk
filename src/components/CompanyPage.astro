@@ -1,5 +1,5 @@
 ---
-import type { CompanyPage } from '../company-pages';
+import type { CompanyPage, Paragraph } from '../company-pages';
 import Base from '../layouts/Base.astro';
 
 interface Props {
@@ -7,6 +7,9 @@ interface Props {
 }
 
 const { page } = Astro.props;
+
+const piecesOf = (paragraph: Paragraph) =>
+  typeof paragraph === 'string' ? [paragraph] : paragraph;
 ---
 
 <Base title={page.name} description={page.description}>
@@ -20,7 +23,11 @@ const { page } = Astro.props;
       <>
         <h2>{section.heading}</h2>
         {section.paragraphs.map((paragraph) => (
-          <p>{paragraph}</p>
+          <p>
+            {piecesOf(paragraph).map((piece) =>
+              typeof piece === 'string' ? piece : <a href={piece.href}>{piece.text}</a>,
+            )}
+          </p>
         ))}
       </>
     ))}

@@ -1,4 +1,9 @@
-import { type CompanyPage, cinchPage, krakenPage } from './company-pages';
+import {
+  type CompanyPage,
+  cinchPage,
+  clickTravelPage,
+  krakenPage,
+} from './company-pages';
 
 export interface Role {
   readonly title: string;
@@ -51,6 +56,7 @@ export const career: readonly Company[] = [
   },
   {
     name: 'Click Travel, a TravelPerk company',
+    page: clickTravelPage,
     note: 'Remote',
     roles: [
       {
@@ -66,10 +72,7 @@ export const career: readonly Company[] = [
         to: '2021-10',
         summary:
           'I followed test driven development in Node.js on AWS, with some Java and Angular.',
-        details: [
-          'Led incidents from the first investigation through to review.',
-          'Worked directly with third party providers and customer support tickets.',
-        ],
+        details: clickTravelPage.highlights.slice(0, 2),
         skills: ['Node.js', 'AWS', 'Java', 'React'],
       },
     ],
