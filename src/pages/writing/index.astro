@@ -10,7 +10,4 @@ const posts = await getPosts();
 <Base title="Writing" description={site.writingDescription}>
   <h1>Writing</h1>
   {posts.length > 0 ? <PostList posts={posts} /> : <p>Nothing published yet.</p>}
-  <p>
-    <a href="/rss.xml">Follow by RSS</a>
-  </p>
 </Base>
