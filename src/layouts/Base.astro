@@ -54,6 +54,7 @@ const hasPosts = (await getPosts()).length > 0;
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={url} />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:url" content={url} />
